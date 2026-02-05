@@ -23,7 +23,7 @@ export default function UserList() {
     setLoading(true);
     setError(null);
     try {
-      const res = await fetch("http://localhost:5000/api/users");
+   const res = await fetch(`${import.meta.env.VITE_API_URL}/users`);
       if (!res.ok) throw new Error(`Fetch failed ${res.status}`);
       const data = await res.json();
       setUsers(Array.isArray(data) ? data : []);
@@ -56,7 +56,8 @@ export default function UserList() {
     if (!result.isConfirmed) return;
 
     try {
-      const res = await fetch(`http://localhost:5000/api/users/${id}`, { method: "DELETE" });
+     const res = await fetch(`${import.meta.env.VITE_API_URL}/users/${id}`, { method: "DELETE" });
+
       if (!res.ok) {
         const body = await res.json().catch(() => ({}));
         Swal.fire('Error', body.message || 'Delete failed', 'error');

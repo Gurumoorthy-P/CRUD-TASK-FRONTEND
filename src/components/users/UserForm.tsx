@@ -32,7 +32,8 @@ export default function UserForm() {
   useEffect(() => {
     if (!id) return;
     setInitialLoading(true);
-    fetch(`http://localhost:5000/api/users/${id}`)
+    fetch(`${import.meta.env.VITE_API_URL}/users/${id}`)
+
       .then(res => {
         if (!res.ok) throw new Error(`Fetch failed ${res.status}`);
         return res.json();
@@ -57,7 +58,8 @@ export default function UserForm() {
     setLoading(true);
     try {
       if (id) {
-        const res = await fetch(`http://localhost:5000/api/users/${id}`, {
+        const res = await fetch(`${import.meta.env.VITE_API_URL}/users/${id}`, {
+
           method: 'PUT',
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify(data)
@@ -68,7 +70,8 @@ export default function UserForm() {
           return;
         }
       } else {
-        const res = await fetch("http://localhost:5000/api/users", {
+        const res = await fetch(`${import.meta.env.VITE_API_URL}/users`, {
+
           method: "POST",
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify(data)

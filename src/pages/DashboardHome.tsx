@@ -1,6 +1,6 @@
 import { Link } from "react-router-dom";
 import { useEffect, useState } from "react";
-import { FaUsers, FaArrowRight, FaCog, FaUserPlus,  FaUserCheck } from "react-icons/fa";
+import { FaUsers, FaArrowRight, FaCog, FaUserPlus, FaUserCheck } from "react-icons/fa";
 
 type Props = {
   totalUsers?: number;
@@ -12,25 +12,25 @@ export default function DashboardHome({ totalUsers }: Props) {
   const [error, setError] = useState<string | null>(null);
 
   useEffect(() => {
-    setLoading(true);
-    fetch('http://localhost:5000/api/users')
-      .then(res => {
-        if (!res.ok) throw new Error('Network response was not ok');
-        return res.json();
-      })
-      .then(data => {
-        if (Array.isArray(data)) {
-          setCount(data.length);
-        } else {
-          setCount(0);
-        }
-      })
-      .catch(err => {
-        console.error(err);
-        setError('Could not load users');
-      })
-      .finally(() => setLoading(false));
-  }, []);
+  setLoading(true);
+  fetch(`${import.meta.env.VITE_API_URL}/users`)
+    .then(res => {
+      if (!res.ok) throw new Error('Network response was not ok');
+      return res.json();
+    })
+    .then(data => {
+      if (Array.isArray(data)) {
+        setCount(data.length);
+      } else {
+        setCount(0);
+      }
+    })
+    .catch(err => {
+      console.error(err);
+      setError('Could not load users');
+    })
+    .finally(() => setLoading(false));
+}, []);
 
   return (
     <div className="container mt-4">
@@ -38,7 +38,7 @@ export default function DashboardHome({ totalUsers }: Props) {
         <h1 className="fw-bold">Dashboard</h1>
         <p className="text-muted">Welcome to your admin panel</p>
       </div>
-      
+
       <div className="row">
         <div className="col-md-6 mb-4">
           <div className="card shadow-sm border-0 h-100">
@@ -48,7 +48,7 @@ export default function DashboardHome({ totalUsers }: Props) {
                   View all users <FaArrowRight className="ms-1" size={12} />
                 </Link>
               </div>
-              
+
               <div className="d-flex align-items-center pt-4">
                 <div className="bg-primary text-white rounded-circle p-3 me-3">
                   <FaUsers size={24} />
@@ -64,13 +64,13 @@ export default function DashboardHome({ totalUsers }: Props) {
             </div>
           </div>
         </div>
-        
+
         <div className="col-md-6 mb-4">
           <div className="card shadow-sm border-0 h-100">
             <div className="card-body p-4 d-flex flex-column">
               <h5 className="fw-bold mb-3">Quick Actions</h5>
               <p className="text-muted mb-4">Manage users and settings easily.</p>
-              
+
               <div className="mt-auto">
                 <Link to="/users" className="btn btn-primary">
                   Go to Users <FaArrowRight className="ms-1" size={14} />
@@ -91,7 +91,7 @@ export default function DashboardHome({ totalUsers }: Props) {
                   View all <FaArrowRight className="ms-1" size={12} />
                 </Link>
               </div>
-              
+
               <div className="row">
                 <div className="col-md-4 mb-3">
                   <div className="d-flex align-items-center p-3 border rounded">
@@ -104,7 +104,7 @@ export default function DashboardHome({ totalUsers }: Props) {
                     </div>
                   </div>
                 </div>
-                
+
                 <div className="col-md-4 mb-3">
                   <div className="d-flex align-items-center p-3 border rounded">
                     <div className="bg-warning text-white rounded-circle p-2 me-3 d-flex align-items-center justify-content-center" style={{ width: '40px', height: '40px' }}>
@@ -116,7 +116,7 @@ export default function DashboardHome({ totalUsers }: Props) {
                     </div>
                   </div>
                 </div>
-                
+
                 <div className="col-md-4 mb-3">
                   <div className="d-flex align-items-center p-3 border rounded">
                     <div className="bg-info text-white rounded-circle p-2 me-3 d-flex align-items-center justify-content-center" style={{ width: '40px', height: '40px' }}>
